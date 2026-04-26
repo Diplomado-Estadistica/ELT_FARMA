@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  source_postgres:
+    image: postgres:15.6
+    container_name: source_postgres_berka
+    ports:  
+      - "5435:5432"
+    networks:
+      - elt_network
+    environment:
+      POSTGRES_DB: source_berka
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    volumes:
+      - ./data:/data                              # Archivos .asc
+      - ./sql:/sql-scripts                        # Montar carpeta sql
+      - ./postgres-init:/docker-entrypoint-initdb.d  # Script init
+      - postgres_data:/var/lib/postgresql/data
+    
+  target_postgres:
+    image: postgres:15.6
+    container_name: target_postgres_berka
+    ports:  
+      - "5436:5432"
+    networks:
+      - elt_network
+    environment:
+      POSTGRES_DB: target_berka
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    volumes:
+      - target_postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  elt_runner:
+    build: ./ELT
+    image: svaleria/berka-elt-runner:latest
+    container_name: elt_runner
+    networks:
+      - elt_network
+    depends_on:
+      - source_postgres
+      - target_postgres
+    volumes:
+      - ./:/app
+      - ./data:/data
+
+networks:
+  elt_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  target_postgres_data:

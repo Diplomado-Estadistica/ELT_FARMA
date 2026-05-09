@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>Transformation_account</name>
+    <name>Transformation_products</name>
     <description/>
     <extended_description/>
     <trans_version/>
     <trans_type>Normal</trans_type>
-    <trans_status>0</trans_status>
     <directory>/</directory>
     <parameters>
     </parameters>
@@ -427,137 +426,28 @@
     <clusterschemas>
     </clusterschemas>
     <created_user>-</created_user>
-    <created_date>2026/04/25 20:59:30.962</created_date>
+    <created_date>2026/05/09 12:41:21.540</created_date>
     <modified_user>-</modified_user>
-    <modified_date>2026/04/25 20:59:30.962</modified_date>
-    <key_for_session_key>H4sIAAAAAAAA/wMAAAAAAAAAAAA=</key_for_session_key>
+    <modified_date>2026/05/09 12:41:21.540</modified_date>
+    <key_for_session_key/>
     <is_key_private>N</is_key_private>
   </info>
   <notepads>
   </notepads>
   <order>
     <hop>
-      <from>account.asc</from>
+      <from>products</from>
       <to>Select values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Select values</from>
-      <to>ACCOUNT</to>
-      <enabled>N</enabled>
-    </hop>
-    <hop>
-      <from>Select values</from>
-      <to>ACCOUNT</to>
+      <to>products_db</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>ACCOUNT</name>
-    <type>TableOutput</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <connection>source_postgres_berka</connection>
-    <schema>public</schema>
-    <table>accounts</table>
-    <commit>1000</commit>
-    <truncate>Y</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>account_id</column_name>
-        <stream_name>account_id</stream_name>
-      </field>
-      <field>
-        <column_name>district_id</column_name>
-        <stream_name>district_id</stream_name>
-      </field>
-      <field>
-        <column_name>frequency</column_name>
-        <stream_name>frequency</stream_name>
-      </field>
-      <field>
-        <column_name>date</column_name>
-        <stream_name>date</stream_name>
-      </field>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>384</xloc>
-      <yloc>256</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>Select values</name>
-    <type>SelectValues</type>
-    <description/>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
-    <fields>
-      <field>
-        <name>account_id</name>
-        <rename/>
-      </field>
-      <field>
-        <name>district_id</name>
-        <rename/>
-      </field>
-      <field>
-        <name>frequency</name>
-        <rename/>
-      </field>
-      <field>
-        <name>date</name>
-        <rename/>
-      </field>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <attributes/>
-    <cluster_schema/>
-    <remotesteps>
-      <input>
-      </input>
-      <output>
-      </output>
-    </remotesteps>
-    <GUI>
-      <xloc>240</xloc>
-      <yloc>256</yloc>
-      <draw>Y</draw>
-    </GUI>
-  </step>
-  <step>
-    <name>account.asc</name>
+    <name>products</name>
     <type>TextFileInput</type>
     <description/>
     <distribute>Y</distribute>
@@ -571,7 +461,7 @@
     <passing_through_fields>N</passing_through_fields>
     <accept_field/>
     <accept_stepname/>
-    <separator>;</separator>
+    <separator>,</separator>
     <enclosure>"</enclosure>
     <enclosure_breaks>N</enclosure_breaks>
     <escapechar/>
@@ -595,7 +485,7 @@
     <length>Characters</length>
     <add_to_result_filenames>Y</add_to_result_filenames>
     <file>
-      <name>C:\Users\VALERIA\Documents\DIPLOMADO\Modulo 2\Proyectos\ELT_BERKA\data\account.asc</name>
+      <name>C:\Users\VALERIA\Documents\DIPLOMADO\Modulo 2\Proyectos\ELT_FARMACIA\data\products.csv</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -607,7 +497,7 @@
     </filters>
     <fields>
       <field>
-        <name>account_id</name>
+        <name>id</name>
         <type>Integer</type>
         <format>#</format>
         <currency>$</currency>
@@ -622,7 +512,7 @@
         <repeat>N</repeat>
       </field>
       <field>
-        <name>district_id</name>
+        <name>tenant_id</name>
         <type>Integer</type>
         <format>#</format>
         <currency>$</currency>
@@ -637,7 +527,7 @@
         <repeat>N</repeat>
       </field>
       <field>
-        <name>frequency</name>
+        <name>code</name>
         <type>String</type>
         <format/>
         <currency>$</currency>
@@ -646,14 +536,149 @@
         <nullif>-</nullif>
         <ifnull/>
         <position>-1</position>
-        <length>18</length>
+        <length>20</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
         <repeat>N</repeat>
       </field>
       <field>
-        <name>date</name>
+        <name>description</name>
         <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>100</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>brand_id</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>5</length>
+        <precision>1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>product_line_id</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>5</length>
+        <precision>1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>currency</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>3</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>active_ingredient_id</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>0</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>therapeutic_action_id</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>0</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>is_prescription_only</name>
+        <type>Boolean</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>sin_product_code_id</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>4</length>
+        <precision>1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>sin_unit_of_measure_id</name>
+        <type>BigNumber</type>
+        <format>#.#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>5</length>
+        <precision>1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>fraction</name>
+        <type>Integer</type>
         <format>#</format>
         <currency>$</currency>
         <decimal>.</decimal>
@@ -663,6 +688,66 @@
         <position>-1</position>
         <length>15</length>
         <precision>0</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>is_invoiceable</name>
+        <type>Boolean</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>product_type</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>50</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>exclude_from_replenishment</name>
+        <type>Boolean</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>barcode</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>50</length>
+        <precision>-1</precision>
         <trim_type>none</trim_type>
         <repeat>N</repeat>
       </field>
@@ -701,8 +786,216 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>96</xloc>
-      <yloc>256</yloc>
+      <xloc>112</xloc>
+      <yloc>128</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>products_db</name>
+    <type>TableOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>source_postgres_farma</connection>
+    <schema>public</schema>
+    <table>products</table>
+    <commit>1000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>id</column_name>
+        <stream_name>id</stream_name>
+      </field>
+      <field>
+        <column_name>tenant_id</column_name>
+        <stream_name>tenant_id</stream_name>
+      </field>
+      <field>
+        <column_name>code</column_name>
+        <stream_name>code</stream_name>
+      </field>
+      <field>
+        <column_name>description</column_name>
+        <stream_name>description</stream_name>
+      </field>
+      <field>
+        <column_name>brand_id</column_name>
+        <stream_name>brand_id</stream_name>
+      </field>
+      <field>
+        <column_name>product_line_id</column_name>
+        <stream_name>product_line_id</stream_name>
+      </field>
+      <field>
+        <column_name>currency</column_name>
+        <stream_name>currency</stream_name>
+      </field>
+      <field>
+        <column_name>active_ingredient_id</column_name>
+        <stream_name>active_ingredient_id</stream_name>
+      </field>
+      <field>
+        <column_name>therapeutic_action_id</column_name>
+        <stream_name>therapeutic_action_id</stream_name>
+      </field>
+      <field>
+        <column_name>is_prescription_only</column_name>
+        <stream_name>is_prescription_only</stream_name>
+      </field>
+      <field>
+        <column_name>sin_product_code_id</column_name>
+        <stream_name>sin_product_code_id</stream_name>
+      </field>
+      <field>
+        <column_name>sin_unit_of_measure_id</column_name>
+        <stream_name>sin_unit_of_measure_id</stream_name>
+      </field>
+      <field>
+        <column_name>fraction</column_name>
+        <stream_name>fraction</stream_name>
+      </field>
+      <field>
+        <column_name>is_invoiceable</column_name>
+        <stream_name>is_invoiceable</stream_name>
+      </field>
+      <field>
+        <column_name>product_type</column_name>
+        <stream_name>product_type</stream_name>
+      </field>
+      <field>
+        <column_name>exclude_from_replenishment</column_name>
+        <stream_name>exclude_from_replenishment</stream_name>
+      </field>
+      <field>
+        <column_name>barcode</column_name>
+        <stream_name>barcode</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>448</xloc>
+      <yloc>160</yloc>
+      <draw>Y</draw>
+    </GUI>
+  </step>
+  <step>
+    <name>Select values</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>tenant_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>code</name>
+        <rename/>
+      </field>
+      <field>
+        <name>description</name>
+        <rename/>
+      </field>
+      <field>
+        <name>brand_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>product_line_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>currency</name>
+        <rename/>
+      </field>
+      <field>
+        <name>active_ingredient_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>therapeutic_action_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>is_prescription_only</name>
+        <rename/>
+      </field>
+      <field>
+        <name>sin_product_code_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>sin_unit_of_measure_id</name>
+        <rename/>
+      </field>
+      <field>
+        <name>fraction</name>
+        <rename/>
+      </field>
+      <field>
+        <name>is_invoiceable</name>
+        <rename/>
+      </field>
+      <field>
+        <name>product_type</name>
+        <rename/>
+      </field>
+      <field>
+        <name>exclude_from_replenishment</name>
+        <rename/>
+      </field>
+      <field>
+        <name>barcode</name>
+        <rename/>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <cluster_schema/>
+    <remotesteps>
+      <input>
+      </input>
+      <output>
+      </output>
+    </remotesteps>
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>144</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

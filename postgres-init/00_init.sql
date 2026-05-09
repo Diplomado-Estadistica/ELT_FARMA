@@ -1,5 +1,5 @@
 -- =====================================================
--- ELT BERKA - Inicialización Automática de Tablas
+-- ELT FARMA - Inicialización Automática de Tablas
 -- Ejecuta el script de creación de tablas existente
 -- =====================================================
 

@@ -1,120 +1,128 @@
 -- =====================================================
--- ELT BERKA - Creación de Tablas
--- Base de datos: source_berka (PostgreSQL)
--- NOTA: Usando los nombres de tablas existentes
+-- ELT FARMA - Creación de Tablas
+-- Base de datos: source_farma (PostgreSQL)
+-- Tablas: tenants, branches, products, historical_sales, stock
 -- =====================================================
 
--- Eliminar tablas si existen
-DROP TABLE IF EXISTS trans CASCADE;
-DROP TABLE IF EXISTS orders CASCADE;
-DROP TABLE IF EXISTS loans CASCADE;
-DROP TABLE IF EXISTS cards CASCADE;
-DROP TABLE IF EXISTS disp CASCADE;
-DROP TABLE IF EXISTS clients CASCADE;
-DROP TABLE IF EXISTS accounts CASCADE;
-DROP TABLE IF EXISTS districts CASCADE;
+-- Eliminar tablas si existen (orden correcto por dependencias)
+DROP TABLE IF EXISTS stock CASCADE;
+DROP TABLE IF EXISTS historical_sales CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS branches CASCADE;
+DROP TABLE IF EXISTS tenants CASCADE;
 
 -- =====================================================
--- 1. TABLA: districts (distritos)
+-- 1. TABLA: tenants (inquilinos / empresas)
 -- =====================================================
-CREATE TABLE districts (
-    a1 BIGINT,              -- district_id
-    a2 VARCHAR(19),         -- district_name
-    a3 VARCHAR(15),         -- region
-    a4 BIGINT,              -- no_inhabitants
-    a5 BIGINT,              -- no_municipalities
-    a6 BIGINT,              -- no_cities
-    a7 BIGINT,              -- no_urban_inhabitants
-    a8 BIGINT,              -- no_rural_inhabitants
-    a9 BIGINT,              -- average_salary
-    a10 NUMERIC,            -- unemployment_95
-    a11 BIGINT,             -- unemployment_96
-    a12 VARCHAR(4),         -- no_enterpreneurs
-    a13 NUMERIC,            -- committed_crimes_95
-    a14 BIGINT,             -- committed_crimes_96
-    a15 VARCHAR(5),        
-    a16 BIGINT              
+CREATE TABLE tenants (
+    id BIGINT PRIMARY KEY,
+    name VARCHAR(14),
+    nit BIGINT,
+    country VARCHAR(2),
+    isActive BOOLEAN,
+    createdAt TIMESTAMP
 );
 
 -- =====================================================
--- 2. TABLA: accounts (cuentas bancarias)
+-- 2. TABLA: branches (sucursales)
 -- =====================================================
-CREATE TABLE accounts (
-    account_id BIGINT,
-    district_id BIGINT,
-    frequency VARCHAR(18),
-    date VARCHAR(15)        -- Formato YYMMDD como texto
+CREATE TABLE branches (
+    id BIGINT PRIMARY KEY,
+    tenant_id BIGINT,
+    name VARCHAR(100),
+    city VARCHAR(50),
+    address VARCHAR(200),
+    phone TEXT,
+    created_at TIMESTAMP,
+    FOREIGN KEY (tenant_id) REFERENCES tenants(id)
 );
 
 -- =====================================================
--- 3. TABLA: clients (clientes)
+-- 3. TABLA: products (productos)
 -- =====================================================
-CREATE TABLE clients (
-    client_id BIGINT,
-    birth_number VARCHAR(15),
-    district_id BIGINT
+CREATE TABLE products (
+    id BIGINT PRIMARY KEY,
+    tenant_id BIGINT,
+    code VARCHAR(20),
+    description VARCHAR(100),
+    brand_id NUMERIC(6, 1),
+    product_line_id NUMERIC(6, 1),
+    currency VARCHAR(3),
+    active_ingredient_id DOUBLE PRECISION,
+    therapeutic_action_id DOUBLE PRECISION,
+    is_prescription_only BOOLEAN,
+    sin_product_code_id NUMERIC(5, 1),
+    sin_unit_of_measure_id NUMERIC(6, 1),
+    fraction BIGINT,
+    is_invoiceable BOOLEAN,
+    product_type VARCHAR(50),
+    exclude_from_replenishment BOOLEAN,
+    barcode VARCHAR(50),
+    FOREIGN KEY (tenant_id) REFERENCES tenants(id)
 );
 
 -- =====================================================
--- 4. TABLA: disp (disposición cliente-cuenta)
+-- 4. TABLA: historical_sales (ventas históricas)
 -- =====================================================
-CREATE TABLE disp (
-    disp_id BIGINT,
-    client_id BIGINT,
-    account_id BIGINT,
-    type VARCHAR(9)         -- 'OWNER' o 'DISPONENT'
+CREATE TABLE historical_sales (
+    id BIGINT PRIMARY KEY,
+    tenant_id BIGINT,
+    product_id BIGINT,
+    branch_id BIGINT,
+    sold_date TIMESTAMP,
+    units_sold BIGINT,
+    source VARCHAR(100),
+    imported_at TIMESTAMP,
+    FOREIGN KEY (tenant_id) REFERENCES tenants(id),
+    FOREIGN KEY (product_id) REFERENCES products(id),
+    FOREIGN KEY (branch_id) REFERENCES branches(id)
 );
 
 -- =====================================================
--- 5. TABLA: cards (tarjetas de crédito/débito)
+-- 5. TABLA: stock (inventario / movimientos de stock)
 -- =====================================================
-CREATE TABLE cards (
-    card_id BIGINT,
-    disp_id BIGINT,
-    type VARCHAR(7),        -- 'classic', 'gold', 'junior'
-    issued VARCHAR(15)      -- Fecha emisión (YYMMDD como texto)
+CREATE TABLE stock (
+    id BIGINT PRIMARY KEY,
+    tenant_id BIGINT,
+    product_id BIGINT,
+    branch_id BIGINT,
+    batch_id BIGINT,
+    movement_type VARCHAR(3),      -- 'IN' (entrada), 'OUT' (salida), 'ADJ' (ajuste)
+    quantity BIGINT,
+    reference_type VARCHAR(8),     -- 'SALE', 'PURCHASE', 'RETURN', etc.
+    reference_id BIGINT,
+    notes VARCHAR(100),
+    created_at TIMESTAMP,
+    created_by BIGINT,
+    FOREIGN KEY (tenant_id) REFERENCES tenants(id),
+    FOREIGN KEY (product_id) REFERENCES products(id),
+    FOREIGN KEY (branch_id) REFERENCES branches(id)
 );
 
 -- =====================================================
--- 6. TABLA: loans (préstamos)
+-- ÍNDICES para mejorar rendimiento
 -- =====================================================
-CREATE TABLE loans (
-    loan_id BIGINT,
-    account_id BIGINT,
-    date VARCHAR(15),       -- Fecha concesión (YYMMDD como texto)
-    amount BIGINT,
-    duration BIGINT,        -- Duración en meses
-    payments NUMERIC,       -- Pagos mensuales
-    status VARCHAR(1)       -- 'A' (activo), 'B' (pagado), 'C' (incumplido)
-);
 
--- =====================================================
--- 7. TABLA: orders (órdenes de pago)
--- =====================================================
-CREATE TABLE orders (
-    order_id BIGINT,
-    account_id BIGINT,
-    bank_to VARCHAR(2),     -- Banco destino (código)
-    account_to BIGINT,      -- Cuenta destino
-    amount NUMERIC,
-    k_symbol VARCHAR(8)     -- Propósito de la transacción
-);
+-- Índices para historical_sales
+CREATE INDEX idx_historical_sales_sold_date ON historical_sales(sold_date);
+CREATE INDEX idx_historical_sales_product_id ON historical_sales(product_id);
+CREATE INDEX idx_historical_sales_branch_id ON historical_sales(branch_id);
+CREATE INDEX idx_historical_sales_tenant_id ON historical_sales(tenant_id);
 
--- =====================================================
--- 8. TABLA: trans (transacciones bancarias)
--- =====================================================
-CREATE TABLE trans (
-    trans_id BIGINT,
-    account_id BIGINT,
-    date BIGINT,            -- Fecha transacción (YYMMDD como número)
-    bank VARCHAR(2),        -- Banco (para transferencias)
-    account BIGINT,         -- Cuenta (para transferencias)
-    type VARCHAR(20),       -- 'PRIJEM' (ingreso), 'VYDAJ' (egreso)
-    operation VARCHAR(50),  -- 'VKLAD' (depósito), 'VYBER' (retiro), etc.
-    amount NUMERIC,         -- Monto
-    balance NUMERIC,        -- Saldo después de la transacción
-    k_symbol VARCHAR(20)    -- Código de transacción
-);
+-- Índices para stock
+CREATE INDEX idx_stock_product_id ON stock(product_id);
+CREATE INDEX idx_stock_branch_id ON stock(branch_id);
+CREATE INDEX idx_stock_movement_type ON stock(movement_type);
+CREATE INDEX idx_stock_created_at ON stock(created_at);
+CREATE INDEX idx_stock_tenant_id ON stock(tenant_id);
+
+-- Índices para branches
+CREATE INDEX idx_branches_tenant_id ON branches(tenant_id);
+
+-- Índices para products
+CREATE INDEX idx_products_tenant_id ON products(tenant_id);
+CREATE INDEX idx_products_code ON products(code);
+CREATE INDEX idx_products_description ON products(description);
 
 -- =====================================================
 -- VERIFICACIÓN
@@ -124,7 +132,7 @@ BEGIN
     RAISE NOTICE '==========================================';
     RAISE NOTICE 'TABLAS CREADAS EXITOSAMENTE';
     RAISE NOTICE '==========================================';
-    RAISE NOTICE 'Tablas creadas: districts, accounts, clients, disp, cards, loans, orders, trans';
+    RAISE NOTICE 'Tablas creadas: tenants, branches, products, historical_sales, stock';
     RAISE NOTICE '==========================================';
 END $$;
 

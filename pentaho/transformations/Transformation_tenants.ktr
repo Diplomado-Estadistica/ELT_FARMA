@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>Transformation_order</name>
+    <name>Transformation_tenants</name>
     <description/>
     <extended_description/>
     <trans_version/>
@@ -426,9 +426,9 @@
     <clusterschemas>
     </clusterschemas>
     <created_user>-</created_user>
-    <created_date>2026/04/25 21:41:27.741</created_date>
+    <created_date>2026/05/09 12:38:09.238</created_date>
     <modified_user>-</modified_user>
-    <modified_date>2026/04/25 21:41:27.741</modified_date>
+    <modified_date>2026/05/09 12:38:09.238</modified_date>
     <key_for_session_key/>
     <is_key_private>N</is_key_private>
   </info>
@@ -436,18 +436,18 @@
   </notepads>
   <order>
     <hop>
-      <from>order.asc</from>
+      <from>tenants</from>
       <to>Select values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Select values</from>
-      <to>ORDER</to>
+      <to>tenants_db</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>order.asc</name>
+    <name>tenants</name>
     <type>TextFileInput</type>
     <description/>
     <distribute>Y</distribute>
@@ -461,7 +461,7 @@
     <passing_through_fields>N</passing_through_fields>
     <accept_field/>
     <accept_stepname/>
-    <separator>;</separator>
+    <separator>,</separator>
     <enclosure>"</enclosure>
     <enclosure_breaks>N</enclosure_breaks>
     <escapechar/>
@@ -485,7 +485,7 @@
     <length>Characters</length>
     <add_to_result_filenames>Y</add_to_result_filenames>
     <file>
-      <name>C:\Users\VALERIA\Documents\DIPLOMADO\Modulo 2\Proyectos\ELT_BERKA\data\order.asc</name>
+      <name>C:\Users\VALERIA\Documents\DIPLOMADO\Modulo 2\Proyectos\ELT_FARMACIA\data\CSV_tenants_202605090943.csv</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -497,7 +497,7 @@
     </filters>
     <fields>
       <field>
-        <name>order_id</name>
+        <name>id</name>
         <type>Integer</type>
         <format>#</format>
         <currency>$</currency>
@@ -512,7 +512,22 @@
         <repeat>N</repeat>
       </field>
       <field>
-        <name>account_id</name>
+        <name>name</name>
+        <type>String</type>
+        <format/>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>14</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>nit</name>
         <type>Integer</type>
         <format>#</format>
         <currency>$</currency>
@@ -527,7 +542,7 @@
         <repeat>N</repeat>
       </field>
       <field>
-        <name>bank_to</name>
+        <name>country</name>
         <type>String</type>
         <format/>
         <currency>$</currency>
@@ -542,38 +557,8 @@
         <repeat>N</repeat>
       </field>
       <field>
-        <name>account_to</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>amount</name>
-        <type>BigNumber</type>
-        <format>#.##</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>8</length>
-        <precision>2</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>k_symbol</name>
-        <type>String</type>
+        <name>isActive</name>
+        <type>Boolean</type>
         <format/>
         <currency>$</currency>
         <decimal>.</decimal>
@@ -581,7 +566,22 @@
         <nullif>-</nullif>
         <ifnull/>
         <position>-1</position>
-        <length>8</length>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>createdAt</name>
+        <type>Date</type>
+        <format>yyyy-MM-dd HH:mm:ss.SSS</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>-1</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
         <repeat>N</repeat>
@@ -621,13 +621,13 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>48</xloc>
-      <yloc>48</yloc>
+      <xloc>160</xloc>
+      <yloc>112</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>ORDER</name>
+    <name>tenants_db</name>
     <type>TableOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -637,9 +637,9 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>source_postgres_berka</connection>
+    <connection>source_postgres_farma</connection>
     <schema>public</schema>
-    <table>orders</table>
+    <table>tenants</table>
     <commit>1000</commit>
     <truncate>Y</truncate>
     <ignore_errors>N</ignore_errors>
@@ -656,28 +656,28 @@
     <return_field/>
     <fields>
       <field>
-        <column_name>order_id</column_name>
-        <stream_name>order_id</stream_name>
+        <column_name>id</column_name>
+        <stream_name>id</stream_name>
       </field>
       <field>
-        <column_name>account_id</column_name>
-        <stream_name>account_id</stream_name>
+        <column_name>name</column_name>
+        <stream_name>name</stream_name>
       </field>
       <field>
-        <column_name>bank_to</column_name>
-        <stream_name>bank_to</stream_name>
+        <column_name>nit</column_name>
+        <stream_name>nit</stream_name>
       </field>
       <field>
-        <column_name>account_to</column_name>
-        <stream_name>account_to</stream_name>
+        <column_name>country</column_name>
+        <stream_name>country</stream_name>
       </field>
       <field>
-        <column_name>amount</column_name>
-        <stream_name>amount</stream_name>
+        <column_name>isActive</column_name>
+        <stream_name>isActive</stream_name>
       </field>
       <field>
-        <column_name>k_symbol</column_name>
-        <stream_name>k_symbol</stream_name>
+        <column_name>createdAt</column_name>
+        <stream_name>createdAt</stream_name>
       </field>
     </fields>
     <attributes/>
@@ -689,8 +689,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>240</xloc>
-      <yloc>48</yloc>
+      <xloc>496</xloc>
+      <yloc>112</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -707,27 +707,27 @@
     </partitioning>
     <fields>
       <field>
-        <name>order_id</name>
+        <name>id</name>
         <rename/>
       </field>
       <field>
-        <name>account_id</name>
+        <name>name</name>
         <rename/>
       </field>
       <field>
-        <name>bank_to</name>
+        <name>nit</name>
         <rename/>
       </field>
       <field>
-        <name>account_to</name>
+        <name>country</name>
         <rename/>
       </field>
       <field>
-        <name>amount</name>
+        <name>isActive</name>
         <rename/>
       </field>
       <field>
-        <name>k_symbol</name>
+        <name>createdAt</name>
         <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
@@ -741,8 +741,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>128</xloc>
-      <yloc>48</yloc>
+      <xloc>320</xloc>
+      <yloc>112</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

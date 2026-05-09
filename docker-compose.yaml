@@ -3,13 +3,13 @@ version: '3.8'
 services:
   source_postgres:
     image: postgres:15.6
-    container_name: source_postgres_berka
+    container_name: source_postgres_farma
     ports:  
-      - "5435:5432"
+      - "5437:5432"
     networks:
       - elt_network
     environment:
-      POSTGRES_DB: source_berka
+      POSTGRES_DB: source_farma
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1234
     volumes:
@@ -20,13 +20,13 @@ services:
     
   target_postgres:
     image: postgres:15.6
-    container_name: target_postgres_berka
+    container_name: target_postgres_farma
     ports:  
-      - "5436:5432"
+      - "5438:5432"
     networks:
       - elt_network
     environment:
-      POSTGRES_DB: target_berka
+      POSTGRES_DB: target_farma
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1234
     volumes:
@@ -35,8 +35,8 @@ services:
 
   elt_runner:
     build: ./ELT
-    image: svaleria/berka-elt-runner:latest
-    container_name: elt_runner
+    image: svaleria/farma-elt-runner:latest
+    container_name: elt_runner_farma
     networks:
       - elt_network
     depends_on:

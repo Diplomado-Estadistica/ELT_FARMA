@@ -1,0 +1,7 @@
+"id","tenant_id","name","city","address","phone","created_at"
+1,1,SUCURSAL 1,"Cochabamba",Av. Cochabamba 001,"",2020-04-14 01:33:21.235
+2,1,SUCURSAL 2,"Cochabamba",Av. Cochabamba 002,"",2020-04-14 01:33:24.723
+3,1,SUCURSAL 3,"Cochabamba",Av. Cochabamba 003,"",2020-04-14 01:33:26.968
+4,1,SUCURSAL 4,"Cochabamba",Av. Cochabamba 004,"",2020-04-14 01:33:26.968
+5,1,SUCURSAL 5,"Cochabamba",Av. Cochabamba 005,"",2020-04-14 01:33:26.968
+6,1,SUCURSAL 6,"Cochabamba",Av. Cochabamba 006,"",2020-04-14 01:33:26.968

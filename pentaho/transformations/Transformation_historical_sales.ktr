@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <transformation>
   <info>
-    <name>Transformation_district</name>
+    <name>Transformation_historical_sales</name>
     <description/>
     <extended_description/>
     <trans_version/>
@@ -426,9 +426,9 @@
     <clusterschemas>
     </clusterschemas>
     <created_user>-</created_user>
-    <created_date>2026/04/25 21:31:34.043</created_date>
+    <created_date>2026/05/09 12:23:24.823</created_date>
     <modified_user>-</modified_user>
-    <modified_date>2026/04/25 21:31:34.043</modified_date>
+    <modified_date>2026/05/09 12:23:24.823</modified_date>
     <key_for_session_key/>
     <is_key_private>N</is_key_private>
   </info>
@@ -436,18 +436,18 @@
   </notepads>
   <order>
     <hop>
-      <from>district.asc</from>
+      <from>Historical_sales</from>
       <to>Select values</to>
       <enabled>Y</enabled>
     </hop>
     <hop>
       <from>Select values</from>
-      <to>DISTRICT</to>
+      <to>historical_sales_db</to>
       <enabled>Y</enabled>
     </hop>
   </order>
   <step>
-    <name>district.asc</name>
+    <name>Historical_sales</name>
     <type>TextFileInput</type>
     <description/>
     <distribute>Y</distribute>
@@ -461,7 +461,7 @@
     <passing_through_fields>N</passing_through_fields>
     <accept_field/>
     <accept_stepname/>
-    <separator>;</separator>
+    <separator>,</separator>
     <enclosure>"</enclosure>
     <enclosure_breaks>N</enclosure_breaks>
     <escapechar/>
@@ -485,7 +485,7 @@
     <length>Characters</length>
     <add_to_result_filenames>Y</add_to_result_filenames>
     <file>
-      <name>C:\Users\VALERIA\Documents\DIPLOMADO\Modulo 2\Proyectos\ELT_BERKA\data\district.asc</name>
+      <name>C:\Users\VALERIA\Documents\DIPLOMADO\Modulo 2\Proyectos\ELT_FARMACIA\data\CSV_historical_sales_aggregate_202605090944.csv</name>
       <filemask/>
       <exclude_filemask/>
       <file_required>N</file_required>
@@ -497,7 +497,7 @@
     </filters>
     <fields>
       <field>
-        <name>A1</name>
+        <name>id</name>
         <type>Integer</type>
         <format>#</format>
         <currency>$</currency>
@@ -512,7 +512,82 @@
         <repeat>N</repeat>
       </field>
       <field>
-        <name>A2</name>
+        <name>tenant_id</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>product_id</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>branch_id</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>15</length>
+        <precision>0</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>sold_date</name>
+        <type>Date</type>
+        <format>yyyy-MM-dd</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>units_sold</name>
+        <type>Integer</type>
+        <format>#</format>
+        <currency>$</currency>
+        <decimal>.</decimal>
+        <group>,</group>
+        <nullif>-</nullif>
+        <ifnull/>
+        <position>-1</position>
+        <length>33</length>
+        <precision>30</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+      </field>
+      <field>
+        <name>source</name>
         <type>String</type>
         <format/>
         <currency>$</currency>
@@ -521,218 +596,23 @@
         <nullif>-</nullif>
         <ifnull/>
         <position>-1</position>
-        <length>19</length>
+        <length>100</length>
         <precision>-1</precision>
         <trim_type>none</trim_type>
         <repeat>N</repeat>
       </field>
       <field>
-        <name>A3</name>
-        <type>String</type>
-        <format/>
+        <name>imported_at</name>
+        <type>Date</type>
+        <format>yyyy-MM-dd HH:mm:ss.SSS</format>
         <currency>$</currency>
         <decimal>.</decimal>
         <group>,</group>
         <nullif>-</nullif>
         <ifnull/>
         <position>-1</position>
-        <length>15</length>
+        <length>-1</length>
         <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A4</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A5</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A6</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A7</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A8</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A9</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A10</name>
-        <type>BigNumber</type>
-        <format>#.#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>5</length>
-        <precision>1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A11</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A12</name>
-        <type>String</type>
-        <format/>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>4</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A13</name>
-        <type>BigNumber</type>
-        <format>#.##</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>4</length>
-        <precision>2</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A14</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A15</name>
-        <type>String</type>
-        <format/>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>5</length>
-        <precision>-1</precision>
-        <trim_type>none</trim_type>
-        <repeat>N</repeat>
-      </field>
-      <field>
-        <name>A16</name>
-        <type>Integer</type>
-        <format>#</format>
-        <currency>$</currency>
-        <decimal>.</decimal>
-        <group>,</group>
-        <nullif>-</nullif>
-        <ifnull/>
-        <position>-1</position>
-        <length>15</length>
-        <precision>0</precision>
         <trim_type>none</trim_type>
         <repeat>N</repeat>
       </field>
@@ -771,13 +651,13 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>112</xloc>
-      <yloc>144</yloc>
+      <xloc>176</xloc>
+      <yloc>96</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
   <step>
-    <name>DISTRICT</name>
+    <name>historical_sales_db</name>
     <type>TableOutput</type>
     <description/>
     <distribute>Y</distribute>
@@ -787,9 +667,9 @@
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <connection>source_postgres_berka</connection>
+    <connection>source_postgres_farma</connection>
     <schema>public</schema>
-    <table>districts</table>
+    <table>historical_sales</table>
     <commit>1000</commit>
     <truncate>Y</truncate>
     <ignore_errors>N</ignore_errors>
@@ -806,68 +686,36 @@
     <return_field/>
     <fields>
       <field>
-        <column_name>A1</column_name>
-        <stream_name>A1</stream_name>
+        <column_name>id</column_name>
+        <stream_name>id</stream_name>
       </field>
       <field>
-        <column_name>A2</column_name>
-        <stream_name>A2</stream_name>
+        <column_name>tenant_id</column_name>
+        <stream_name>tenant_id</stream_name>
       </field>
       <field>
-        <column_name>A3</column_name>
-        <stream_name>A3</stream_name>
+        <column_name>product_id</column_name>
+        <stream_name>product_id</stream_name>
       </field>
       <field>
-        <column_name>A4</column_name>
-        <stream_name>A4</stream_name>
+        <column_name>branch_id</column_name>
+        <stream_name>branch_id</stream_name>
       </field>
       <field>
-        <column_name>A5</column_name>
-        <stream_name>A5</stream_name>
+        <column_name>sold_date</column_name>
+        <stream_name>sold_date</stream_name>
       </field>
       <field>
-        <column_name>A6</column_name>
-        <stream_name>A6</stream_name>
+        <column_name>units_sold</column_name>
+        <stream_name>units_sold</stream_name>
       </field>
       <field>
-        <column_name>A7</column_name>
-        <stream_name>A7</stream_name>
+        <column_name>source</column_name>
+        <stream_name>source</stream_name>
       </field>
       <field>
-        <column_name>A8</column_name>
-        <stream_name>A8</stream_name>
-      </field>
-      <field>
-        <column_name>A9</column_name>
-        <stream_name>A9</stream_name>
-      </field>
-      <field>
-        <column_name>A10</column_name>
-        <stream_name>A10</stream_name>
-      </field>
-      <field>
-        <column_name>A11</column_name>
-        <stream_name>A11</stream_name>
-      </field>
-      <field>
-        <column_name>A12</column_name>
-        <stream_name>A12</stream_name>
-      </field>
-      <field>
-        <column_name>A13</column_name>
-        <stream_name>A13</stream_name>
-      </field>
-      <field>
-        <column_name>A14</column_name>
-        <stream_name>A14</stream_name>
-      </field>
-      <field>
-        <column_name>A15</column_name>
-        <stream_name>A15</stream_name>
-      </field>
-      <field>
-        <column_name>A16</column_name>
-        <stream_name>A16</stream_name>
+        <column_name>imported_at</column_name>
+        <stream_name>imported_at</stream_name>
       </field>
     </fields>
     <attributes/>
@@ -879,8 +727,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>384</xloc>
-      <yloc>160</yloc>
+      <xloc>496</xloc>
+      <yloc>112</yloc>
       <draw>Y</draw>
     </GUI>
   </step>
@@ -897,67 +745,35 @@
     </partitioning>
     <fields>
       <field>
-        <name>A1</name>
+        <name>id</name>
         <rename/>
       </field>
       <field>
-        <name>A2</name>
+        <name>tenant_id</name>
         <rename/>
       </field>
       <field>
-        <name>A3</name>
+        <name>product_id</name>
         <rename/>
       </field>
       <field>
-        <name>A4</name>
+        <name>branch_id</name>
         <rename/>
       </field>
       <field>
-        <name>A5</name>
+        <name>sold_date</name>
         <rename/>
       </field>
       <field>
-        <name>A6</name>
+        <name>units_sold</name>
         <rename/>
       </field>
       <field>
-        <name>A7</name>
+        <name>source</name>
         <rename/>
       </field>
       <field>
-        <name>A8</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A9</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A10</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A11</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A12</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A13</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A14</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A15</name>
-        <rename/>
-      </field>
-      <field>
-        <name>A16</name>
+        <name>imported_at</name>
         <rename/>
       </field>
       <select_unspecified>N</select_unspecified>
@@ -971,8 +787,8 @@
       </output>
     </remotesteps>
     <GUI>
-      <xloc>240</xloc>
-      <yloc>144</yloc>
+      <xloc>320</xloc>
+      <yloc>112</yloc>
       <draw>Y</draw>
     </GUI>
   </step>

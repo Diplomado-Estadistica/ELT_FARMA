@@ -1,17 +1,14 @@
 -- =====================================================
--- ELT BERKA - Eliminación de Tablas 
--- Base de datos: source_berka (PostgreSQL)
+-- ELT FARMA - Eliminación de Tablas 
+-- Base de datos: source_farma (PostgreSQL)
 -- =====================================================
 
 -- Eliminar todas las tablas en orden correcto
-DROP TABLE IF EXISTS trans CASCADE;
-DROP TABLE IF EXISTS orders CASCADE;
-DROP TABLE IF EXISTS loans CASCADE;
-DROP TABLE IF EXISTS cards CASCADE;
-DROP TABLE IF EXISTS disp CASCADE;
-DROP TABLE IF EXISTS accounts CASCADE;
-DROP TABLE IF EXISTS clients CASCADE;
-DROP TABLE IF EXISTS districts CASCADE;
+DROP TABLE IF EXISTS stock CASCADE;
+DROP TABLE IF EXISTS historical_sales CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS branches CASCADE;
+DROP TABLE IF EXISTS tenants CASCADE;
 
 -- Verificar que se eliminaron
 SELECT 'Todas las tablas han sido eliminadas' AS status;
